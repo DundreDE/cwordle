@@ -3,12 +3,16 @@
     "name": "Python",
     "year": 1991,
     "typing": "dynamic",
-    "paradigms": ["object-oriented", "imperative", "functional"]
+    "paradigms": ["object-oriented", "imperative", "functional"],
+    "execution": "interpreted",
+    "uses": ["web", "data", "scripting"]
   },
   {
     "name": "Go",
     "year": 2009,
     "typing": "static",
-    "paradigms": ["imperative", "concurrent"]
+    "paradigms": ["imperative", "concurrent"],
+    "execution": "compiled",
+    "uses": ["web", "cloud"]
   }
 ]

@@ -8,19 +8,25 @@ import { FormEvent, useEffect, useState } from "react";
 
 const pixel = Pixelify_Sans({ subsets: ["latin"] });
 const languages = data as Language[];
-const columns = ["Language", "Release", "Typing", "Paradigm"];
+const columns = [
+  "Language",
+  "Release",
+  "Typing",
+  "Paradigm",
+  "Execution",
+  "Uses",
+];
 
 export default function Home() {
   const [input, setInput] = useState("");
   const [guesses, setGuesses] = useState<Language[]>([]);
-
   const [target, setTarget] = useState<Language | null>(null);
 
   useEffect(() => {
     setTarget(languages[Math.floor(Math.random() * languages.length)]);
   }, []);
 
-  if (!target) return null;
+  if (!target) return <p className="p-6 text-white">Loading...</p>;
 
   const solved = guesses.some((g) => g.name === target.name);
 
@@ -36,7 +42,7 @@ export default function Home() {
 
   return (
     <div className={`min-h-screen bg-stone-900 text-white ${pixel.className}`}>
-      <main className="mx-auto max-w-xl space-y-4 p-6">
+      <main className="mx-auto max-w-3xl space-y-4 p-6">
         <h1 className="text-center text-4xl font-bold">cwordle</h1>
 
         {solved ? (
@@ -78,7 +84,7 @@ export default function Home() {
                 ? "down"
                 : undefined;
           return (
-            <div key={g.name} className="grid grid-cols-4 gap-2">
+            <div key={g.name} className="grid grid-cols-6 gap-2">
               <Tile status="neutral">{g.name}</Tile>
               <Tile status={arrow ? "wrong" : "correct"} arrow={arrow}>
                 {g.year}
@@ -88,6 +94,14 @@ export default function Home() {
                 {g.paradigms.map((p) => (
                   <div key={p} className="text-xs">
                     {p}
+                  </div>
+                ))}
+              </Tile>
+              <Tile status={result.execution}>{g.execution}</Tile>
+              <Tile status={result.uses}>
+                {g.uses.map((u) => (
+                  <div key={u} className="text-xs">
+                    {u}
                   </div>
                 ))}
               </Tile>

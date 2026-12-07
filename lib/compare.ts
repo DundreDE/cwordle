@@ -3,16 +3,13 @@ export type Language = {
   year: number;
   typing: "static" | "dynamic";
   paradigms: string[];
+  execution: "compiled" | "interpreted" | "both";
+  uses: string[];
 };
 
 export type Status = "correct" | "partial" | "wrong";
 
 export function compare(guess: Language, target: Language) {
-  const shared = guess.paradigms.filter((p) => target.paradigms.includes(p));
-  const sameList =
-    shared.length === target.paradigms.length &&
-    shared.length === guess.paradigms.length;
-
   return {
     year:
       guess.year === target.year
@@ -21,12 +18,18 @@ export function compare(guess: Language, target: Language) {
           ? "later"
           : "earlier",
     typing: (guess.typing === target.typing ? "correct" : "wrong") as Status,
-    paradigms: (sameList
+    paradigms: comapareList(guess.paradigms, target.paradigms),
+    uses: comapareList(guess.uses, target.uses),
+    execution: (guess.execution === target.execution
       ? "correct"
-      : shared.length
-        ? "partial"
-        : "wrong") as Status,
+      : "wrong") as Status,
   };
+}
+
+function comapareList(guess: string[], target: string[]): Status {
+  const shared = guess.filter((x) => target.includes(x)).length;
+  if (shared === target.length && shared === guess.length) return "correct";
+  return shared > 0 ? "partial" : "wrong";
 }
 
 export function dailyIndex(count: number, now = new Date()) {
