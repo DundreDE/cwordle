@@ -1,68 +1,99 @@
-import Image from "next/image";
+"use client";
+
+import { Tile } from "@/app/components/Tile";
+import data from "@/data/language.json";
+import { compare, Language } from "@/lib/compare";
+import { Pixelify_Sans } from "next/font/google";
+import { FormEvent, useEffect, useState } from "react";
+
+const pixel = Pixelify_Sans({ subsets: ["latin"] });
+const languages = data as Language[];
+const columns = ["Language", "Release", "Typing", "Paradigm"];
 
 export default function Home() {
+  const [input, setInput] = useState("");
+  const [guesses, setGuesses] = useState<Language[]>([]);
+
+  const [target, setTarget] = useState<Language | null>(null);
+
+  useEffect(() => {
+    setTarget(languages[Math.floor(Math.random() * languages.length)]);
+  }, []);
+
+  if (!target) return null;
+
+  const solved = guesses.some((g) => g.name === target.name);
+
+  function submit(e: FormEvent) {
+    e.preventDefault();
+    const guess = languages.find(
+      (l) => l.name.toLowerCase() === input.trim().toLowerCase(),
+    );
+    if (!guess || guesses.includes(guess)) return;
+    setGuesses([guess, ...guesses]);
+    setInput("");
+  }
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+    <div className={`min-h-screen bg-stone-900 text-white ${pixel.className}`}>
+      <main className="mx-auto max-w-xl space-y-4 p-6">
+        <h1 className="text-center text-4xl font-bold">cwordle</h1>
+
+        {solved ? (
+          <p className="text-center text-green-400">Correct: {target.name}</p>
+        ) : (
+          <form onSubmit={submit} className="flex gap-2">
+            <input
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              list="languages"
+              placeholder="Search a language"
+              className="flex-1 border-4 border-stone-300 bg-black p-2"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+            <datalist id="languages">
+              {languages.map((l) => (
+                <option key={l.name} value={l.name} />
+              ))}
+            </datalist>
+            <button className="border-4 border-stone-300 bg-stone-600 px-4">
+              Guess
+            </button>
+          </form>
+        )}
+
+        {guesses.length > 0 && (
+          <div className="grid grid-cols-4 gap-2 text-center">
+            {columns.map((c) => (
+              <span key={c}>{c}</span>
+            ))}
+          </div>
+        )}
+
+        {guesses.map((g) => {
+          const result = compare(g, target);
+          const arrow =
+            g.year < target.year
+              ? "up"
+              : g.year > target.year
+                ? "down"
+                : undefined;
+          return (
+            <div key={g.name} className="grid grid-cols-4 gap-2">
+              <Tile status="neutral">{g.name}</Tile>
+              <Tile status={arrow ? "wrong" : "correct"} arrow={arrow}>
+                {g.year}
+              </Tile>
+              <Tile status={result.typing}>{g.typing}</Tile>
+              <Tile status={result.paradigms}>
+                {g.paradigms.map((p) => (
+                  <div key={p} className="text-xs">
+                    {p}
+                  </div>
+                ))}
+              </Tile>
+            </div>
+          );
+        })}
       </main>
     </div>
   );

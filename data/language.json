@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Python",
+    "year": 1991,
+    "typing": "dynamic",
+    "paradigms": ["object-oriented", "imperative", "functional"]
+  },
+  {
+    "name": "Go",
+    "year": 2009,
+    "typing": "static",
+    "paradigms": ["imperative", "concurrent"]
+  }
+]
