@@ -14,5 +14,21 @@
     "paradigms": ["imperative", "concurrent"],
     "execution": "compiled",
     "uses": ["web", "cloud"]
+  },
+  {
+    "name": "JavaScript",
+    "year": 1995,
+    "typing": "dynamic",
+    "paradigms": ["object-oriented", "imperative", "functional"],
+    "execution": "interpreted",
+    "uses": ["web", "scripting"]
+  },
+  {
+    "name": "TypeScript",
+    "year": 2012,
+    "typing": "static",
+    "paradigms": ["object-oriented", "imperative", "functional"],
+    "execution": "both",
+    "uses": ["web"]
   }
 ]

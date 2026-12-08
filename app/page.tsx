@@ -68,7 +68,7 @@ export default function Home() {
         )}
 
         {guesses.length > 0 && (
-          <div className="grid grid-cols-4 gap-2 text-center">
+          <div className="grid grid-cols-6 gap-2 text-center text-sm">
             {columns.map((c) => (
               <span key={c}>{c}</span>
             ))}
