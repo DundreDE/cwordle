@@ -30,5 +30,62 @@
     "paradigms": ["object-oriented", "imperative", "functional"],
     "execution": "both",
     "uses": ["web"]
+  },
+  {
+    "name": "Java",
+    "year": 1995,
+    "typing": "static",
+    "paradigms": ["object-oriented", "imperative"],
+    "execution": "both",
+    "uses": ["web", "mobile", "enterprise"]
+  },
+  {
+    "name": "C",
+    "year": 1972,
+    "typing": "static",
+    "paradigms": ["imperative"],
+    "execution": "compiled",
+    "uses": ["systems", "embedded"]
+  },
+
+  {
+    "name": "C++",
+    "year": 1985,
+    "typing": "static",
+    "paradigms": ["object-oriented", "imperative"],
+    "execution": "compiled",
+    "uses": ["systems", "games", "embedded"]
+  },
+  {
+    "name": "C#",
+    "year": 2000,
+    "typing": "static",
+    "paradigms": ["object-oriented", "imperative"],
+    "execution": "both",
+    "uses": ["games", "desktop", "enterprise", "web"]
+  },
+  {
+    "name": "Rust",
+    "year": 2012,
+    "typing": "static",
+    "paradigms": ["imperative", "functional", "concurrent"],
+    "execution": "compiled",
+    "uses": ["systems", "web", "embedded"]
+  },
+  {
+    "name": "PHP",
+    "year": 1995,
+    "typing": "dynamic",
+    "paradigms": ["object-oriented", "imperative"],
+    "execution": "compiled",
+    "uses": ["systems", "web", "embedded"]
+  },
+  {
+    "name": "Ruby",
+    "year": 1995,
+    "typing": "dynamic",
+    "paradigms": ["object-oriented", "imperative", "functional"],
+    "execution": "interpreted",
+    "uses": ["web", "scripting"]
   }
 ]

@@ -1,10 +1,11 @@
 "use client";
 
+import { SearchBox } from "@/app/components/SearchBox";
 import { Tile } from "@/app/components/Tile";
 import data from "@/data/language.json";
 import { compare, Language } from "@/lib/compare";
 import { Pixelify_Sans } from "next/font/google";
-import { FormEvent, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 const pixel = Pixelify_Sans({ subsets: ["latin"] });
 const languages = data as Language[];
@@ -18,7 +19,6 @@ const columns = [
 ];
 
 export default function Home() {
-  const [input, setInput] = useState("");
   const [guesses, setGuesses] = useState<Language[]>([]);
   const [target, setTarget] = useState<Language | null>(null);
 
@@ -30,14 +30,10 @@ export default function Home() {
 
   const solved = guesses.some((g) => g.name === target.name);
 
-  function submit(e: FormEvent) {
-    e.preventDefault();
-    const guess = languages.find(
-      (l) => l.name.toLowerCase() === input.trim().toLowerCase(),
-    );
+  function guessByName(name: string) {
+    const guess = languages.find((l) => l.name === name);
     if (!guess || guesses.includes(guess)) return;
     setGuesses([guess, ...guesses]);
-    setInput("");
   }
 
   return (
@@ -48,23 +44,11 @@ export default function Home() {
         {solved ? (
           <p className="text-center text-green-400">Correct: {target.name}</p>
         ) : (
-          <form onSubmit={submit} className="flex gap-2">
-            <input
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              list="languages"
-              placeholder="Search a language"
-              className="flex-1 border-4 border-stone-300 bg-black p-2"
-            />
-            <datalist id="languages">
-              {languages.map((l) => (
-                <option key={l.name} value={l.name} />
-              ))}
-            </datalist>
-            <button className="border-4 border-stone-300 bg-stone-600 px-4">
-              Guess
-            </button>
-          </form>
+          <SearchBox
+            options={languages.map((l) => l.name)}
+            exclude={guesses.map((g) => g.name)}
+            onPick={guessByName}
+          />
         )}
 
         {guesses.length > 0 && (
