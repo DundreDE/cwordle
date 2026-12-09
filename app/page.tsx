@@ -3,7 +3,7 @@
 import { SearchBox } from "@/app/components/SearchBox";
 import { Tile } from "@/app/components/Tile";
 import data from "@/data/language.json";
-import { compare, Language } from "@/lib/compare";
+import { compare, dailyIndex, Language } from "@/lib/compare";
 import { Pixelify_Sans } from "next/font/google";
 import { useEffect, useState } from "react";
 
@@ -21,9 +21,22 @@ const columns = [
 export default function Home() {
   const [guesses, setGuesses] = useState<Language[]>([]);
   const [target, setTarget] = useState<Language | null>(null);
+  const [mode, setMode] = useState<"daily" | "endless">("daily");
+  const [gaveUp, setGaveUp] = useState(false);
+
+  function newGame(m: "daily" | "endless") {
+    setMode(m);
+    setGuesses([]);
+    setGaveUp(false);
+    setTarget(
+      m === "daily"
+        ? languages[dailyIndex(languages.length)]
+        : languages[Math.floor(Math.random() * languages.length)],
+    );
+  }
 
   useEffect(() => {
-    setTarget(languages[Math.floor(Math.random() * languages.length)]);
+    newGame("daily");
   }, []);
 
   if (!target) return <p className="p-6 text-white">Loading...</p>;
@@ -40,15 +53,50 @@ export default function Home() {
     <div className={`min-h-screen bg-stone-900 text-white ${pixel.className}`}>
       <main className="mx-auto max-w-3xl space-y-4 p-6">
         <h1 className="text-center text-4xl font-bold">cwordle</h1>
+        <div className="flex justify-center gap-2">
+          {(["daily", "endless"] as const).map((m) => (
+            <button
+              key={m}
+              onClick={() => newGame(m)}
+              className={`border-4 border-zinc-300 px-4 py-1 ${
+                mode === m ? "bg-zinc-600" : "bg-black"
+              }`}
+            >
+              {m === "daily" ? "Daily" : "Endless"}
+            </button>
+          ))}
+        </div>
 
-        {solved ? (
-          <p className="text-center text-green-400">Correct: {target.name}</p>
+        {solved || gaveUp ? (
+          <div className="space-y-2 text-center">
+            <p className={solved ? "text-green-400" : "text-red-400"}>
+              {solved ? "Correct" : "Answer"}: {target.name}
+            </p>
+            {mode === "endless" && (
+              <button
+                onClick={() => newGame("endless")}
+                className="border-4 border-zinc-300 bg-zinc-600 px-4 py-1"
+              >
+                Play again
+              </button>
+            )}
+          </div>
         ) : (
-          <SearchBox
-            options={languages.map((l) => l.name)}
-            exclude={guesses.map((g) => g.name)}
-            onPick={guessByName}
-          />
+          <>
+            <SearchBox
+              options={languages.map((l) => l.name)}
+              exclude={guesses.map((g) => g.name)}
+              onPick={guessByName}
+            />
+            {guesses.length >= 3 && (
+              <button
+                onClick={() => setGaveUp(true)}
+                className="text-sm text-zinc-400 underline"
+              >
+                Give up
+              </button>
+            )}
+          </>
         )}
 
         {guesses.length > 0 && (
