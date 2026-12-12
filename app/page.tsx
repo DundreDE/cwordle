@@ -3,7 +3,8 @@
 import { SearchBox } from "@/app/components/SearchBox";
 import { Tile } from "@/app/components/Tile";
 import data from "@/data/language.json";
-import { compare, dailyIndex, Language, todayKey } from "@/lib/compare";
+import { compare, dailyIndex, Language, Status, todayKey } from "@/lib/compare";
+import { renderCard } from "@/lib/shareCard";
 import { loadStats, recordResult, Stats } from "@/lib/stats";
 import { Pixelify_Sans } from "next/font/google";
 import { useEffect, useState } from "react";
@@ -90,6 +91,48 @@ export default function Home() {
     }
   }
 
+  function shareRows(): Status[][] {
+    return [...guesses].reverse().map((g) => {
+      const r = compare(g, target!);
+      const year: Status = g.year === target!.year ? "correct" : "wrong";
+      return [year, r.typing, r.paradigms, r.execution, r.uses];
+    });
+  }
+
+  async function shareImage() {
+    try {
+      const blob = await renderCard({
+        rows: shareRows(),
+        title: "cwordle",
+        subtitle: mode === "daily" ? todayKey() : "Endless",
+        result: solved ? `Solved in ${guesses.length}` : "Gave up",
+        fontFamily: pixel.style.fontFamily,
+      });
+      const file = new File([blob], "cwordle.png", { type: "image/png" });
+
+      if (navigator.canShare?.({ files: [file] })) {
+        try {
+          await navigator.share({ files: [file] });
+          return;
+        } catch (e) {
+          if ((e as Error).name === "AbortError") return;
+        }
+      }
+
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "cwordle.png";
+      document.body.appendChild(a);
+
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch (e) {
+      console.error("shareImage failed", e);
+    }
+  }
+
   return (
     <div className={`min-h-screen bg-stone-900 text-white ${pixel.className}`}>
       <main className="mx-auto max-w-3xl space-y-4 p-6">
@@ -159,6 +202,12 @@ export default function Home() {
             <p className={solved ? "text-green-400" : "text-red-400"}>
               {solved ? "Correct" : "Answer"}: {target.name}
             </p>
+            <button
+              onClick={shareImage}
+              className="border-4 border-zinc-300 bg-zinc-600 px-4 py-1"
+            >
+              Share image
+            </button>
             {mode === "endless" && (
               <button
                 onClick={() => newGame("endless")}
