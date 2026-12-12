@@ -260,20 +260,30 @@ export default function Home() {
                 : undefined;
           return (
             <div key={g.name} className="grid grid-cols-6 gap-2">
-              <Tile status="neutral">{g.name}</Tile>
-              <Tile status={arrow ? "wrong" : "correct"} arrow={arrow}>
+              <Tile status="neutral" delay={0}>
+                {g.name}
+              </Tile>
+              <Tile
+                status={arrow ? "wrong" : "correct"}
+                arrow={arrow}
+                delay={1}
+              >
                 {g.year}
               </Tile>
-              <Tile status={result.typing}>{g.typing}</Tile>
-              <Tile status={result.paradigms}>
+              <Tile status={result.typing} delay={2}>
+                {g.typing}
+              </Tile>
+              <Tile status={result.paradigms} delay={3}>
                 {g.paradigms.map((p) => (
                   <div key={p} className="text-xs">
                     {p}
                   </div>
                 ))}
               </Tile>
-              <Tile status={result.execution}>{g.execution}</Tile>
-              <Tile status={result.uses}>
+              <Tile status={result.execution} delay={4}>
+                {g.execution}
+              </Tile>
+              <Tile status={result.uses} delay={5}>
                 {g.uses.map((u) => (
                   <div key={u} className="text-xs">
                     {u}

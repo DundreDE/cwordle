@@ -1,9 +1,10 @@
 import type { Status } from "@/lib/compare";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 type Props = {
   status: Status | "neutral";
   arrow?: "up" | "down";
+  delay?: number;
   children: ReactNode;
 };
 
@@ -14,10 +15,13 @@ const colors = {
   neutral: "bg-stone-600",
 };
 
-export function Tile({ status, arrow, children }: Props) {
+export function Tile({ status, arrow, delay = 0, children }: Props) {
+  const style: CSSProperties = { animationDelay: `${delay * 250}ms` };
+
   return (
     <div
-      className={`relative flex aspect-square items-center justify-center border-4 border-stone-300 p-1 text-center text-white shadow-[0_4px_0_#000] ${colors[status]}`}
+      style={style}
+      className={`tile-flip relative flex aspect-square items-center justify-center border-4 border-stone-300 p-1 text-center text-white shadow-[0_4px_0_#000] ${colors[status]}`}
     >
       {arrow && (
         <div
