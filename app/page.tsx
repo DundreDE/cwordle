@@ -3,7 +3,8 @@
 import { SearchBox } from "@/app/components/SearchBox";
 import { Tile } from "@/app/components/Tile";
 import data from "@/data/language.json";
-import { compare, dailyIndex, Language } from "@/lib/compare";
+import { compare, dailyIndex, Language, todayKey } from "@/lib/compare";
+import { loadStats, recordResult, Stats } from "@/lib/stats";
 import { Pixelify_Sans } from "next/font/google";
 import { useEffect, useState } from "react";
 
@@ -19,6 +20,8 @@ const columns = [
 ];
 
 export default function Home() {
+  const [stats, setStats] = useState<Stats | null>(null);
+  const [showStats, setShowStats] = useState(false);
   const [guesses, setGuesses] = useState<Language[]>([]);
   const [target, setTarget] = useState<Language | null>(null);
   const [mode, setMode] = useState<"daily" | "endless">("daily");
@@ -26,13 +29,44 @@ export default function Home() {
 
   function newGame(m: "daily" | "endless") {
     setMode(m);
-    setGuesses([]);
-    setGaveUp(false);
+    let restored: Language[] = [];
+    let gu = false;
+
+    if (m === "daily") {
+      try {
+        const raw = localStorage.getItem("cwordle-daily");
+        if (raw) {
+          const s = JSON.parse(raw);
+          if (s.date === todayKey()) {
+            restored = (s.guesses as string[])
+              .map((n) => languages.find((l) => l.name === n))
+              .filter((l): l is Language => !!l);
+            gu = !!s.gaveUp;
+          }
+        }
+      } catch {}
+    }
+    setGuesses(restored);
+    setGaveUp(gu);
     setTarget(
       m === "daily"
         ? languages[dailyIndex(languages.length)]
         : languages[Math.floor(Math.random() * languages.length)],
     );
+  }
+
+  function save(list: Language[], gu: boolean) {
+    if (mode !== "daily") return;
+    try {
+      localStorage.setItem(
+        "cwordle-daily",
+        JSON.stringify({
+          date: todayKey(),
+          guesses: list.map((g) => g.name),
+          gaveUp: gu,
+        }),
+      );
+    } catch {}
   }
 
   useEffect(() => {
@@ -46,7 +80,14 @@ export default function Home() {
   function guessByName(name: string) {
     const guess = languages.find((l) => l.name === name);
     if (!guess || guesses.includes(guess)) return;
-    setGuesses([guess, ...guesses]);
+    const next = [guess, ...guesses];
+    setGuesses(next);
+    save(next, gaveUp);
+
+    if (mode === "daily" && guess.name === target!.name) {
+      setStats(recordResult(true, next.length));
+      setShowStats(true);
+    }
   }
 
   return (
@@ -66,7 +107,53 @@ export default function Home() {
             </button>
           ))}
         </div>
+        <div className="text-center">
+          <button
+            onClick={() => {
+              setStats(loadStats());
+              setShowStats((v) => !v);
+            }}
+            className="text-sm text-zinc-400 underline"
+          >
+            Stats
+          </button>
+        </div>
 
+        {showStats && stats && (
+          <div className="space-y-3 border-4 border-zinc-300 bg-black p-4">
+            <div className="grid grid-cols-4 text-center">
+              {[
+                { l: "Played", v: stats.played },
+                {
+                  l: "Win %",
+                  v: stats.played
+                    ? Math.round((stats.won / stats.played) * 100)
+                    : 0,
+                },
+                { l: "Streak", v: stats.streak },
+                { l: "Best", v: stats.best },
+              ].map((x) => (
+                <div key={x.l}>
+                  <div className="text-2xl">{x.v}</div>
+                  <div className="text-xs text-zinc-400">{x.l}</div>
+                </div>
+              ))}
+            </div>
+            {stats.dist.map((n, i) => (
+              <div key={i} className="flex items-center gap-2 text-sm">
+                <span className="w-6">{i === 7 ? "8+" : i + 1}</span>
+                <div
+                  className="bg-green-600 px-1"
+                  style={{
+                    width: `${Math.max((n / Math.max(1, ...stats.dist)) * 100, n ? 8 : 2)}%`,
+                  }}
+                >
+                  {n}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
         {solved || gaveUp ? (
           <div className="space-y-2 text-center">
             <p className={solved ? "text-green-400" : "text-red-400"}>
@@ -90,7 +177,14 @@ export default function Home() {
             />
             {guesses.length >= 3 && (
               <button
-                onClick={() => setGaveUp(true)}
+                onClick={() => {
+                  setGaveUp(true);
+                  save(guesses, true);
+                  if (mode === "daily") {
+                    setStats(recordResult(false, guesses.length));
+                    setShowStats(true);
+                  }
+                }}
                 className="text-sm text-zinc-400 underline"
               >
                 Give up

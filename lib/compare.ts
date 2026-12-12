@@ -36,3 +36,7 @@ export function dailyIndex(count: number, now = new Date()) {
   const day = now.toLocaleDateString("en-Ca", { timeZone: "Europe/Berlin" });
   return (Date.parse(day) / 86_400_000) % count;
 }
+
+export function todayKey(now = new Date()) {
+  return now.toLocaleDateString("en-CA", { timeZone: "Europe/Berlin" });
+}
