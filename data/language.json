@@ -92,5 +92,29 @@
     "paradigms": ["object-oriented", "imperative", "functional"],
     "execution": "interpreted",
     "uses": ["web", "scripting"]
+  },
+  {
+    "name": "Swift",
+    "year": 2014,
+    "typing": "static",
+    "paradigms": ["object-oriented", "imperative", "functional"],
+    "execution": "compiled",
+    "uses": ["mobile", "desktop"]
+  },
+  {
+    "name": "Dart",
+    "year": 2011,
+    "typing": "static",
+    "paradigms": ["object-oriented", "imperative"],
+    "execution": "both",
+    "uses": ["mobile", "web"]
+  },
+  {
+    "name": "Assembly",
+    "year": 1949,
+    "typing": "none",
+    "paradigms": ["imperative"],
+    "execution": "compiled",
+    "uses": ["systems", "embedded"]
   }
 ]

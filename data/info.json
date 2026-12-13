@@ -53,5 +53,20 @@
     "creator": "Yukihiro Matsumoto",
     "blurb": "Designed for programmer happines and best known through the Rails framework.",
     "url": "https://www.ruby-lang.org"
+  },
+  "Swift": {
+    "creator": "Chris Lattner at Apple",
+    "blurb": "Apple's modern replacement for Objective-C on iOS and macOS.",
+    "url": "https://www.swift.org"
+  },
+  "Dart": {
+    "creator": "Lars Bak and Kasper Lund at Google",
+    "blurb": "The language behind the Flutter UI toolkit.",
+    "url": "https://dart.dev"
+  },
+  "Assembly": {
+    "creator": "Kathleen Booth and David Wheeler (early work)",
+    "blurb": "Readable names for a processor's machine instructions, specific to each CPU architecture.",
+    "url": "https://en.wikipedia.org/wiki/Assembly_language"
   }
 }
