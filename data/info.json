@@ -1,0 +1,57 @@
+{
+  "Python": {
+    "creator": "Guido van Rossum",
+    "blurb": "Built for readability and now the default language for data science, sripting and teaching.",
+    "url": "https://www.python.org"
+  },
+  "Go": {
+    "creator": "Robert Griesemer, Rob Pike and Ken Thompson at Google",
+    "blurb": "Made for fast compilation and simple concurrency with goroutines.",
+    "url": "https://www.go.dev"
+  },
+  "JavaScript": {
+    "creator": "Brendan Eich",
+    "blurb": "Written in about ten days in 1995 and now runs in every web browser.",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript"
+  },
+  "TypeScript": {
+    "creator": "Anders Hejlsberg at Microsoft",
+    "blurb": "JavaScript with static types that compiles down to plain JavaScript.",
+    "url": "https://www.typescriptlang.org"
+  },
+  "Java": {
+    "creator": "James Gosling at Sun Microsystems",
+    "blurb": "Designed to run anywhere through the JVM: write once, run anywhere.",
+    "url": "https://dev.java"
+  },
+  "C": {
+    "creator": "Dennis Ritchie at Bell Labs",
+    "blurb": "Created for rewriting Unix and still the foundation of operating systems and embedded code.",
+    "url": "https://en.wikipedia.org/wiki/C_(programming_language)"
+  },
+  "C++": {
+    "creator": "Bjarne Stroustrup",
+    "blurb": "Adds classes and zero-cost abstractions on top of C.",
+    "url": "https://isocpp.org"
+  },
+  "C#": {
+    "creator": "Anders Hejlsberg at Microsoft",
+    "blurb": "Microsoft's language for the .NET platform, widely used for games with Unity.",
+    "url": "https://learn.microsoft.com/dotnet/csharp"
+  },
+  "Rust": {
+    "creator": "Graydon Hoare, later developed at Mozilla",
+    "blurb": "Memory safety without a garbage collector, enforced by the borrow checker.",
+    "url": "https://www.rust-lang.org"
+  },
+  "PHP": {
+    "creator": "Rasmus Lerdorf",
+    "blurb": "Started as Personal Home Page tools and still powers a large part of the web.",
+    "url": "https:www.php.net"
+  },
+  "Ruby": {
+    "creator": "Yukihiro Matsumoto",
+    "blurb": "Designed for programmer happines and best known through the Rails framework.",
+    "url": "https://www.ruby-lang.org"
+  }
+}
