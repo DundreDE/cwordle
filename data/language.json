@@ -19,7 +19,12 @@
     "name": "JavaScript",
     "year": 1995,
     "typing": "dynamic",
-    "paradigms": ["object-oriented", "imperative", "functional"],
+    "paradigms": [
+      "object-oriented",
+      "imperative",
+      "functional",
+      "event-driven"
+    ],
     "execution": "interpreted",
     "uses": ["web", "scripting"]
   },

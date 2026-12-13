@@ -2,6 +2,7 @@
 
 import { SearchBox } from "@/app/components/SearchBox";
 import { Tile } from "@/app/components/Tile";
+import infoData from "@/data/info.json";
 import data from "@/data/language.json";
 import { compare, dailyIndex, Language, Status, todayKey } from "@/lib/compare";
 import { renderCard } from "@/lib/shareCard";
@@ -9,6 +10,8 @@ import { loadStats, recordResult, Stats } from "@/lib/stats";
 import { Pixelify_Sans } from "next/font/google";
 import { useEffect, useState } from "react";
 
+type Info = { creator: string; blurb: string; url: string };
+const info = infoData as Record<string, Info>;
 const pixel = Pixelify_Sans({ subsets: ["latin"] });
 const languages = data as Language[];
 const columns = [
@@ -202,6 +205,23 @@ export default function Home() {
             <p className={solved ? "text-green-400" : "text-red-400"}>
               {solved ? "Correct" : "Answer"}: {target.name}
             </p>
+            {info[target.name] && (
+              <div className="mx-auto max-w-md space-y-1 border-4 border-zinc-300 bg-black p-4 text-left">
+                <p className="text-lg">{target.name}</p>
+                <p className="text-xs text-zinc-400">
+                  Created by {info[target.name].creator}, {target.year}
+                </p>
+                <p className="text-sm"> {info[target.name].blurb}</p>
+                <a
+                  href={info[target.name].url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm underline"
+                >
+                  Learn more
+                </a>
+              </div>
+            )}
             <button
               onClick={shareImage}
               className="border-4 border-zinc-300 bg-zinc-600 px-4 py-1"
